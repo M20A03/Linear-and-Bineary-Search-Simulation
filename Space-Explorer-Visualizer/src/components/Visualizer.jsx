@@ -44,7 +44,7 @@ const Visualizer = () => {
     const { playAudio } = useContext(ThemeContext);
     const location = useLocation();
     const queryParams = new URLSearchParams(location.search);
-    const initialAlgo = queryParams.get('algo') || 'linear';
+    const initialAlgo = queryParams.get('algo') === 'binary' ? 'binary' : 'linear';
 
     const [algo, setAlgo] = useState(initialAlgo);
     const [scenario, setScenario] = useState('space');
@@ -78,7 +78,7 @@ const Visualizer = () => {
     const [containerWidth, setContainerWidth] = useState(1000);
 
     useEffect(() => {
-        if (!visualizerRef.current) return;
+        if (!visualizerRef.current || typeof ResizeObserver === 'undefined') return;
         const observer = new ResizeObserver((entries) => {
             for (const entry of entries) {
                 if (entry.contentRect.width > 0) {
@@ -125,7 +125,7 @@ const Visualizer = () => {
 
     // Check custom array for duplicates and sorted state
     const validateCustomItems = (items, isNumeric) => {
-        const counts = {};
+        const counts = Object.create(null);
         const duplicates = [];
         let isUnsorted = false;
 
