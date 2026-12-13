@@ -347,3 +347,13 @@ button, a, .touch-target {
 ::-webkit-scrollbar-thumb:hover {
   background: var(--accent-secondary);
 }
+
+/* Mobile performance and accessibility refinements */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .animate-pulse, .animate-shake { animation: none; }
+}
+@media (pointer: coarse) {
+  .glass-panel { backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+  .btn-primary { min-height: 44px; }
+}
