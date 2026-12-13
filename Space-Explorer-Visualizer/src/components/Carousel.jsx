@@ -35,25 +35,23 @@ const Carousel = ({ playAudio }) => {
 
     const currentMission = missions[currentIndex];
 
-    return () => clearInterval(timer);
-    }, []);
-
     return (
         <div className="glass-panel mission-deck" style={styles.carouselContainer} aria-label="Choose a search mission">
             <style>{`@media(prefers-reduced-motion:no-preference){.mission-deck .mission-face{animation:mission-arrive .5s cubic-bezier(.2,.75,.25,1) both;transform-origin:center}.mission-deck{perspective:1100px}@keyframes mission-arrive{from{opacity:.6;transform:rotateY(15deg) translateZ(-55px) translateY(8px)}to{opacity:1;transform:rotateY(0) translateZ(0) translateY(0)}}}.mission-deck button:focus-visible{outline:2px solid currentColor;outline-offset:4px}`}</style>
             <button type="button" aria-label="Previous mission" onClick={handlePrev} style={styles.navButton}><ChevronLeft size={32} color={currentMission.color} /></button>
 
             <div key={currentIndex} className="mission-face" style={styles.slideContent} aria-live="polite">
-                <h2 style={{ color: currentMission.color, textShadow: `0 0 10px ${currentMission.color}` }}>
+                <h2 style={{ color: currentMission.color, letterSpacing: "-0.03em" }}>
                     {currentMission.title}
                 </h2>
                 <p style={{ margin: '20px 0', fontSize: '1.2rem', minHeight: '80px' }}>
                     {currentMission.description}
                 </p>
-                <div style={styles.stats}>
+                <div aria-label="Algorithm complexity" style={styles.stats}>
                     <strong>Time Complexity:</strong> <span style={{ color: currentMission.color }}>{currentMission.timeComplexity}</span>
                 </div>
-                <button
+                <p style={{ fontSize: ".8rem", opacity: .8, margin: "12px 0" }}>Mission {currentIndex + 1} of {missions.length}</p>
+                <button type="button"
                     className="btn-primary"
                     style={{ ...styles.launchButton, borderColor: currentMission.color, color: currentMission.color }}
                     onClick={() => { playAudio('success'); navigate(currentMission.path); }}
