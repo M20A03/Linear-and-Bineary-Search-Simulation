@@ -8,10 +8,10 @@ const Home = () => {
     return (
         <div style={styles.container} className="app-container">
             <div style={styles.header}>
-                <h1 style={styles.title}>STAR-COMMAND DATABASE</h1>
+                <h1 style={styles.title}>Explore search algorithms</h1>
                 <p style={styles.subtitle}>
-                    Welcome to the Galactic Navigational Array Visualizer.<br />
-                    Select a search algorithm protocol below to execute a deep space scan.
+                    A visual journey through linear and binary search.<br />
+                    Choose a mission to compare how each algorithm explores data.
                 </p>
             </div>
 
@@ -32,26 +32,32 @@ const Home = () => {
 const styles = {
     container: {
         padding: 'clamp(12px, 3vw, 20px)',
-        maxWidth: '1000px',
+        maxWidth: '1120px',
         margin: '0 auto',
         minHeight: 'calc(100vh - 100px)',
     },
     header: {
         textAlign: 'center',
-        margin: 'clamp(20px, 5vw, 40px) 0',
+        margin: 'clamp(36px, 7vw, 88px) 0 clamp(24px, 4vw, 48px)',
     },
     title: {
-        fontSize: 'clamp(1.4rem, 5vw, 3rem)',
-        marginBottom: '10px',
+        fontSize: 'clamp(1.9rem, 5.6vw, 4rem)',
+        letterSpacing: '-0.045em',
+        lineHeight: 1.1,
+        marginBottom: '18px',
     },
     subtitle: {
         fontSize: 'clamp(0.9rem, 2.5vw, 1.15rem)',
         opacity: 0.85,
-        lineHeight: '1.6',
+        lineHeight: '1.75',
+        maxWidth: '62ch',
+        marginInline: 'auto',
     },
     infoBox: {
         marginTop: 'clamp(24px, 5vw, 50px)',
-        borderLeft: '4px solid var(--accent-secondary)',
+        borderLeft: '2px solid var(--accent-secondary)',
+        borderRadius: '8px',
+        padding: 'clamp(18px, 3vw, 32px)',
     },
     kbd: {
         display: 'inline-block',
