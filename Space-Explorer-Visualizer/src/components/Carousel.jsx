@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { ChevronLeft, ChevronRight, Play } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 
@@ -35,18 +35,15 @@ const Carousel = ({ playAudio }) => {
 
     const currentMission = missions[currentIndex];
 
-    useEffect(() => {
-        const timer = setInterval(() => {
-            setCurrentIndex((prev) => (prev + 1) % missions.length);
-        }, 5000);
-        return () => clearInterval(timer);
+    return () => clearInterval(timer);
     }, []);
 
     return (
-        <div className="glass-panel" style={styles.carouselContainer}>
-            <button onClick={handlePrev} style={styles.navButton}><ChevronLeft size={32} color={currentMission.color} /></button>
+        <div className="glass-panel mission-deck" style={styles.carouselContainer} aria-label="Choose a search mission">
+            <style>{`@media(prefers-reduced-motion:no-preference){.mission-deck .mission-face{animation:mission-arrive .5s cubic-bezier(.2,.75,.25,1) both;transform-origin:center}.mission-deck{perspective:1100px}@keyframes mission-arrive{from{opacity:.6;transform:rotateY(15deg) translateZ(-55px) translateY(8px)}to{opacity:1;transform:rotateY(0) translateZ(0) translateY(0)}}}.mission-deck button:focus-visible{outline:2px solid currentColor;outline-offset:4px}`}</style>
+            <button type="button" aria-label="Previous mission" onClick={handlePrev} style={styles.navButton}><ChevronLeft size={32} color={currentMission.color} /></button>
 
-            <div style={styles.slideContent}>
+            <div key={currentIndex} className="mission-face" style={styles.slideContent} aria-live="polite">
                 <h2 style={{ color: currentMission.color, textShadow: `0 0 10px ${currentMission.color}` }}>
                     {currentMission.title}
                 </h2>
@@ -65,7 +62,7 @@ const Carousel = ({ playAudio }) => {
                 </button>
             </div>
 
-            <button onClick={handleNext} style={styles.navButton}><ChevronRight size={32} color={currentMission.color} /></button>
+            <button type="button" aria-label="Next mission" onClick={handleNext} style={styles.navButton}><ChevronRight size={32} color={currentMission.color} /></button>
         </div>
     );
 };
